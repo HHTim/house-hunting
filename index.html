@@ -113,6 +113,29 @@ td.heat{text-align:center!important;font-family:var(--mono);font-size:13px}
 .note.mono{overflow-wrap:anywhere}
 @media(max-width:560px){main{padding:20px 14px 70px} .lead{font-size:16px;padding:14px 16px} .card b{font-size:24px}}
 .two>*{min-width:0}
+
+/* 手機 */
+#matrix td:first-child,#matrix th:first-child{position:sticky;left:0;z-index:1;background:var(--surface)}
+#matrix th:first-child{background:var(--sunk)}
+#matrix td[data-i]{cursor:pointer} #matrix td.sel{outline:2px solid var(--ink);outline-offset:-2px}
+@media(max-width:640px){
+  html{scroll-padding-top:52px}
+  .topbar{flex-wrap:nowrap;overflow-x:auto;padding:8px 14px;gap:14px;scrollbar-width:none}
+  .topbar::-webkit-scrollbar{display:none}
+  .themebtn{margin-left:0;flex:none}
+  h2{margin-top:40px}
+  .form{grid-template-columns:1fr 1fr} .result{grid-template-columns:1fr 1fr;gap:10px} .result b{font-size:21px} .result div{padding:10px 12px}
+  .cardy,.cardy tbody{display:block} .cardy thead{display:none}
+  .cardy tr{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px 10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+  .cardy tr:last-child{border-bottom:0}
+  .cardy td{border:0;padding:0;text-align:left!important;white-space:normal!important;font-size:13.5px}
+  .cardy td:first-child{grid-column:1/3;font-size:15.5px}
+  .cardy td:first-child br{display:none} .cardy td:first-child .note{margin-left:6px}
+  .cardy td.tg{grid-column:3;grid-row:1;text-align:right!important}
+  .cardy td[data-l]::before{content:attr(data-l);display:block;font:400 11.5px/1.5 "Noto Sans TC","PingFang TC",sans-serif;color:var(--mut)}
+  #areas td[data-l="大眾運輸"]{grid-column:1/3}
+  #matrix{font-size:13px} #matrix th{font-size:12px;padding:6px 8px}
+}
 </style></head><body><div class="topbar"><span class="brand"><b>A7</b> 房價報告</span><a href="#calc">買得起哪裡</a><a href="#commute">通勤</a><a href="#presale">預售屋</a><a href="#resale">成屋</a><a href="#comm">各社區</a><a href="#ask">網路開價</a><a href="#map">生活圈</a><a href="#method">怎麼算的</a><button class="themebtn" id="themebtn" type="button">深色</button></div><main>
 <h1>桃園龜山 A7 房價報告</h1>
 <p class="sub">資料整理到 2026/12/15。預售屋成交算到 10 月底，成屋成交算到 10 月，網路開價是 12/15 當天的。</p>
@@ -158,11 +181,11 @@ td.heat{text-align:center!important;font-family:var(--mono);font-size:13px}
 </div>
 <h3>哪些地區買得起</h3>
 <p class="note" id="areas_cap"></p>
-<div class="tablewrap"><table class="num"><thead><tr><th>地區</th><th>成交總價中位數<br>（中間一半的範圍）</th><th>每坪（萬）</th><th>坪數</th><th>大眾運輸</th><th>開車</th><th style="text-align:left">你的預算</th></tr></thead><tbody id="areas"></tbody></table></div>
+<div class="tablewrap"><table class="num cardy"><thead><tr><th>地區</th><th>成交總價中位數<br>（中間一半的範圍）</th><th>每坪（萬）</th><th>坪數</th><th>大眾運輸</th><th>開車</th><th style="text-align:left">你的預算</th></tr></thead><tbody id="areas"></tbody></table></div>
 <p class="note">怎麼判斷：預算 ≥ 中位數是「預算夠」（那一區一半以上的成交買得起）；預算落在最便宜的四分之一到中位數之間是「要挑便宜的」；再低就是「預算不夠」。房價是 2026 年的成交（住宅大樓與華廈，扣掉親友間交易），坪數不含車位，每坪單價已扣車位。</p>
 
 <h3>A7 裡面哪些社區、建案買得起</h3>
-<div class="tablewrap"><table class="num"><thead><tr><th>社區／建案</th><th style="text-align:left">類型</th><th>今年成交筆數</th><th>總價中位數</th><th>最低–最高</th><th>每坪（萬）</th><th>坪數</th><th style="text-align:left">你的預算</th></tr></thead><tbody id="comms"></tbody></table></div>
+<div class="tablewrap"><table class="num cardy"><thead><tr><th>社區／建案</th><th style="text-align:left">類型</th><th>今年成交筆數</th><th>總價中位數</th><th>最低–最高</th><th>每坪（萬）</th><th>坪數</th><th style="text-align:left">你的預算</th></tr></thead><tbody id="comms"></tbody></table></div>
 <p class="note">只列今年同房型成交 2 筆以上的。成屋的社區名稱是用門牌推出來的（做法見最後一節）。</p>
 
 <h2 id="commute">二、通勤：住 A7，去哪裡上班比較順</h2>
@@ -188,8 +211,9 @@ td.heat{text-align:center!important;font-family:var(--mono);font-size:13px}
 <p class="note">從機場捷運 A7 體育大學站出發，設定週三早上 8 點出發，門口到門口，含走路和等車。開車時間是估計值，尖峰實際可能更久，也沒算找車位。</p>
 
 <h3>反過來看：在某地上班，住哪一區通勤最短</h3>
-<p class="note">每格是大眾運輸的分鐘數，顏色越深越久。滑鼠移到格子上看怎麼搭。起點是每一區挑一個代表車站（例如板橋區用板橋車站、淡水區用捷運淡水站），同一區離車站遠的地方會更久。</p>
+<p class="note">每格是大眾運輸的分鐘數，顏色越深越久。點一下格子，表格下面會顯示怎麼搭；手機上表格可以左右滑。起點是每一區挑一個代表車站（例如板橋區用板橋車站、淡水區用捷運淡水站），同一區離車站遠的地方會更久。</p>
 <div class="tablewrap"><table id="matrix"></table></div>
+<p class="box" id="mx_info" style="font-size:14.5px;margin-top:8px" aria-live="polite">點上面任何一格，這裡會顯示那一組的走法。</p>
 
 <h2 id="presale">三、預售屋：量集中在長耀辰，價格一年持平</h2>
 <div class="two"><div>
@@ -324,10 +348,10 @@ td.heat{text-align:center!important;font-family:var(--mono);font-size:13px}
     const ct = r => r.c && r.c.transit != null ? r.c.transit : 999;
     rows.sort((x, y) => state.sort === 'price' ? x.e.med - y.e.med : ct(x) - ct(y));
     $('areas').innerHTML = rows.map(r => `<tr><td><b>${esc(r.a.name)}</b><br><span class="note">${esc(r.a.city)}</span></td>
-      <td>${fmt(r.e.med)} 萬<br><span class="note">${fmt(r.e.p25)}–${fmt(r.e.p75)}</span></td>
-      <td>${r.e.unit}</td><td>${r.e.area} 坪</td>
-      <td>${r.c ? (r.c.same ? '同一站' : hm(r.c.transit)) : '—'}<br><span class="note" style="font-family:inherit">${r.c && r.c.lines ? esc(r.c.lines.join(' → ')) : ''}</span></td>
-      <td>${r.c && !r.c.same ? hm(r.c.drive) : '—'}</td><td style="text-align:left">${r.tag}</td></tr>`).join('') ||
+      <td data-l="成交總價中位數">${fmt(r.e.med)} 萬<br><span class="note">${fmt(r.e.p25)}–${fmt(r.e.p75)}</span></td>
+      <td data-l="每坪">${r.e.unit} 萬</td><td data-l="坪數">${r.e.area} 坪</td>
+      <td data-l="大眾運輸">${r.c ? (r.c.same ? '同一站' : hm(r.c.transit)) : '—'}<br><span class="note" style="font-family:inherit">${r.c && r.c.lines ? esc(r.c.lines.join(' → ')) : ''}</span></td>
+      <td data-l="開車">${r.c && !r.c.same ? hm(r.c.drive) : '—'}</td><td class="tg" style="text-align:left">${r.tag}</td></tr>`).join('') ||
       '<tr><td colspan="7">沒有符合的地區。把「只看買得起的」取消，或提高月還款試試。</td></tr>';
     $('areas_cap').textContent = `${state.rooms} 房、${state.age === 'new' ? '屋齡 10 年內' : '不限屋齡'}，你的預算 ${fmt(P)} 萬；通勤是到「${w}」`;
 
@@ -336,8 +360,8 @@ td.heat{text-align:center!important;font-family:var(--mono);font-size:13px}
       return { c, st };
     }).filter(x => !state.onlyOk || x.st < 2).sort((x, y) => x.st - y.st || x.c.med - y.c.med);
     const tg = ['<span class="tag ok">預算夠</span>', '<span class="tag mid">要挑便宜的</span>', '<span class="tag no">預算不夠</span>'];
-    $('comms').innerHTML = cs.map(x => `<tr><td><b>${esc(x.c.name)}</b></td><td style="text-align:left;font-family:inherit">${x.c.kind}</td><td>${x.c.n}</td>
-      <td>${fmt(x.c.med)} 萬</td><td>${fmt(x.c.lo)}–${fmt(x.c.hi)}</td><td>${x.c.unit}</td><td>${x.c.area} 坪</td><td style="text-align:left">${tg[x.st]}</td></tr>`).join('') ||
+    $('comms').innerHTML = cs.map(x => `<tr><td><b>${esc(x.c.name)}</b></td><td data-l="類型" style="text-align:left;font-family:inherit">${x.c.kind}</td><td data-l="今年成交">${x.c.n} 筆</td>
+      <td data-l="總價中位數">${fmt(x.c.med)} 萬</td><td data-l="最低–最高">${fmt(x.c.lo)}–${fmt(x.c.hi)}</td><td data-l="每坪">${x.c.unit} 萬</td><td data-l="坪數">${x.c.area} 坪</td><td class="tg" style="text-align:left">${tg[x.st]}</td></tr>`).join('') ||
       '<tr><td colspan="8">A7 裡這個房型沒有買得起的社區。</td></tr>';
     renderA7();
   }
@@ -351,7 +375,7 @@ td.heat{text-align:center!important;font-family:var(--mono);font-size:13px}
   $('a7work').innerHTML = DATA.works.map(w => ({ w, c: commute('A7（龜山）', w) })).filter(x => x.c)
     .sort((x, y) => x.c.transit - y.c.transit)
     .map(x => `<tr data-w="${esc(x.w)}"><td><b>${esc(x.w)}</b><br><span class="note">${esc(x.c.ws)}</span></td><td>${hm(x.c.transit)}</td>
-      <td style="text-align:left;font-family:inherit">${esc(x.c.lines.join(' → '))}</td><td>${hm(x.c.drive)}</td></tr>`).join('');
+      <td style="text-align:left;font-family:inherit;white-space:normal">${esc(x.c.lines.join(' → '))}</td><td>${hm(x.c.drive)}</td></tr>`).join('');
 
   // 通勤時間總表：顏色越深越久（單一色，由淺到深）
   function heat(m) {
@@ -362,9 +386,14 @@ td.heat{text-align:center!important;font-family:var(--mono);font-size:13px}
   $('matrix').innerHTML = '<thead><tr><th>住在 ↓　上班在 →</th>' + DATA.works.map(w => `<th style="text-align:center">${esc(w)}</th>`).join('') + '</tr></thead><tbody>' +
     DATA.areas.map(a => `<tr><td><b>${esc(a.name)}</b></td>` + DATA.works.map(w => {
       const c = commute(a.name, w);
-      return c && c.same ? '<td class="heat">同站</td>' : c && c.transit != null ? `<td class="heat" style="${heat(c.transit)}" title="${esc(a.name)} → ${esc(w)}：${esc(c.lines.join(' → '))}；開車 ${hm(c.drive)}">${c.transit}</td>` : '<td class="heat">—</td>';
+      return c && c.same ? '<td class="heat">同站</td>' : c && c.transit != null ? `<td class="heat" tabindex="0" data-i="${esc(a.name)} → ${esc(w)}：大眾運輸 ${hm(c.transit)}（${esc(c.lines.join(' → '))}），開車 ${hm(c.drive)}" style="${heat(c.transit)}" title="${esc(a.name)} → ${esc(w)}：${esc(c.lines.join(' → '))}；開車 ${hm(c.drive)}">${c.transit}</td>` : '<td class="heat">—</td>';
     }).join('') + '</tr>').join('') + '</tbody>';
 
+  $('matrix').addEventListener('click', e => {
+    const td = e.target.closest('td[data-i]'); if (!td) return;
+    $('mx_info').textContent = td.dataset.i;
+    $('matrix').querySelectorAll('td.sel').forEach(x => x.classList.remove('sel')); td.classList.add('sel');
+  });
   function seg(id, k) {
     $(id).addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b) return;
