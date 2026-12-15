@@ -151,7 +151,7 @@ td.heat{text-align:center!important;font-family:var(--mono);font-size:13px}
 </div>
 
 <div class="ctl">
-  <span>房型</span><span class="seg" id="seg_rooms"><button data-v="2">2 房</button><button data-v="3" class="on">3 房</button></span>
+  <span>房型</span><span class="seg" id="seg_rooms"><button data-v="2" class="on">2 房</button><button data-v="3">3 房</button></span>
   <span>屋齡</span><span class="seg" id="seg_age"><button data-v="all" class="on">不限</button><button data-v="new">10 年內</button></span>
   <span>排序</span><span class="seg" id="seg_sort"><button data-v="commute" class="on">通勤短的在前</button><button data-v="price">便宜的在前</button></span>
   <label><input type="checkbox" id="onlyok"> 只看買得起的</label>
@@ -270,7 +270,7 @@ td.heat{text-align:center!important;font-family:var(--mono);font-size:13px}
   const fmt = n => Math.round(n).toLocaleString('zh-TW');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const hm = m => m == null ? '—' : (m >= 60 ? Math.floor(m / 60) + ' 小時' + (m % 60 ? ' ' + m % 60 + ' 分' : '') : m + ' 分');
-  const state = { rooms: '3', age: 'all', sort: 'commute', onlyOk: false };
+  const state = { rooms: '2', age: 'all', sort: 'commute', onlyOk: false };
 
   // 上班地點選單
   $('work').innerHTML = DATA.works.map(w => `<option>${esc(w)}</option>`).join('');
